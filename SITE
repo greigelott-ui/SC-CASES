@@ -1,0 +1,909 @@
+The following image can be moved on the page using keyboard controls (left, right, up, down)
+SCOTUS_Study_Guide.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP Gov — All 15 Required SCOTUS Cases</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a2744;
+  --navy2: #243358;
+  --gold: #c9982a;
+  --gold2: #e8b94a;
+  --parchment: #f6f1e7;
+  --cream: #faf8f3;
+  --ink: #1c1810;
+  --muted: #6b5f48;
+  --border: #d8cdb8;
+  --rust: #8b2e14;
+  --sage: #3d5a3e;
+  --amend1: #1a4a6e;
+  --amend2: #5a2d6e;
+  --amend5: #2d5a1e;
+  --amend14: #6e3d1a;
+  --fedl: #1a4444;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); font-size: 14px; line-height: 1.65; }
+
+/* NAV */
+.topbar { background: var(--navy); color: white; padding: 0 32px; position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 0; overflow-x: auto; }
+.topbar-title { font-family: 'Playfair Display', serif; font-size: 15px; white-space: nowrap; padding: 14px 20px 14px 0; border-right: 1px solid rgba(255,255,255,0.15); margin-right: 8px; color: var(--gold2); }
+.tab-btn { background: none; border: none; color: rgba(255,255,255,0.65); font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.5px; padding: 16px 14px; cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; transition: all .2s; }
+.tab-btn:hover { color: white; }
+.tab-btn.active { color: var(--gold2); border-bottom-color: var(--gold2); }
+
+/* PAGES */
+.page { display: none; max-width: 960px; margin: 0 auto; padding: 40px 48px 80px; }
+.page.active { display: block; }
+
+/* COVER */
+.cover-hero { background: var(--navy); color: var(--parchment); padding: 52px 56px; margin-bottom: 40px; position: relative; overflow: hidden; }
+.cover-hero::after { content: ''; position: absolute; right: -40px; top: -40px; width: 300px; height: 300px; border-radius: 50%; background: rgba(201,152,42,0.08); }
+.cover-hero h1 { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 900; line-height: 1.1; margin-bottom: 12px; }
+.cover-hero h1 span { color: var(--gold2); font-style: italic; }
+.cover-hero p { color: rgba(246,241,231,0.72); font-size: 15px; font-weight: 300; max-width: 540px; }
+.cover-meta { display: flex; gap: 32px; margin-top: 28px; flex-wrap: wrap; }
+.cover-stat { }
+.cover-stat strong { display: block; font-family: 'DM Mono', monospace; font-size: 28px; color: var(--gold2); }
+.cover-stat span { font-size: 11px; color: rgba(246,241,231,0.55); text-transform: uppercase; letter-spacing: 1px; }
+
+/* THEME GRID */
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 40px; }
+.theme-card { border: 1px solid var(--border); background: white; padding: 20px 22px; cursor: pointer; transition: all .2s; border-top: 3px solid var(--navy); }
+.theme-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); transform: translateY(-2px); }
+.theme-card .t-label { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.theme-card h3 { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.theme-card .cases { font-size: 12px; color: var(--muted); font-style: italic; }
+.theme-card.c1 { border-top-color: var(--amend1); }
+.theme-card.c2 { border-top-color: var(--amend2); }
+.theme-card.c3 { border-top-color: var(--fedl); }
+.theme-card.c4 { border-top-color: var(--amend14); }
+.theme-card.c5 { border-top-color: var(--rust); }
+.theme-card.c6 { border-top-color: var(--amend2); }
+
+/* SECTION HEADER */
+.sec-hd { border-top: 3px solid var(--navy); padding-top: 10px; margin: 44px 0 28px; }
+.sec-hd .lbl { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.sec-hd h2 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--navy); }
+
+/* CASE CARD */
+.case { border: 1px solid var(--border); background: white; margin-bottom: 44px; }
+.case-hd { display: flex; justify-content: space-between; align-items: flex-start; padding: 22px 28px; }
+.case-hd h3 { font-family: 'Playfair Display', serif; font-size: 24px; font-style: italic; font-weight: 700; }
+.case-year { font-family: 'DM Mono', monospace; font-size: 26px; color: var(--gold); font-weight: 500; }
+.case-pills { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 28px 16px; }
+.pill { font-family: 'DM Mono', monospace; font-size: 10px; padding: 3px 9px; letter-spacing: 0.5px; }
+.pill.navy { background: var(--navy); color: white; }
+.pill.gold { background: var(--gold); color: white; }
+.pill.rust { background: var(--rust); color: white; }
+.pill.sage { background: var(--sage); color: white; }
+.pill.a1 { background: var(--amend1); color: white; }
+.pill.a2 { background: var(--amend2); color: white; }
+.pill.a5 { background: var(--amend5); color: white; }
+.pill.a14 { background: var(--amend14); color: white; }
+.case-body { padding: 0 28px 28px; }
+.case-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+.cg-block label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 3px; }
+.cg-block p { font-size: 13px; font-weight: 500; }
+.subhd { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--navy); margin: 18px 0 7px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+.ruling { background: var(--navy); color: var(--parchment); padding: 16px 20px; margin: 14px 0; border-left: 4px solid var(--gold); }
+.ruling strong { color: var(--gold2); }
+.ruling p { font-size: 13.5px; line-height: 1.65; }
+
+/* TERMS */
+.terms { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.term { background: var(--parchment); border: 1px solid var(--border); border-left: 3px solid var(--gold); padding: 10px 12px; }
+.term dt { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--navy); font-weight: 500; margin-bottom: 3px; }
+.term dd { font-size: 12.5px; color: #3a3020; }
+
+/* SVG ILLUS */
+.illus-row { display: flex; gap: 20px; align-items: flex-start; margin: 16px 0; }
+.illus-cap { font-size: 12.5px; color: var(--muted); font-style: italic; flex: 1; padding-top: 6px; }
+
+/* CLAUSE CHART */
+.clause-chart { background: white; border: 1px solid var(--border); padding: 22px; margin: 18px 0; }
+.clause-chart h4 { font-family: 'Playfair Display', serif; font-size: 13px; text-align: center; color: var(--navy); font-style: italic; margin-bottom: 16px; }
+
+/* PAIRING TABLE */
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0 24px; }
+thead tr { background: var(--navy); color: white; }
+thead th { padding: 10px 13px; text-align: left; font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 1px; text-transform: uppercase; font-weight: 500; }
+tbody tr:nth-child(even) { background: var(--parchment); }
+tbody tr:nth-child(odd) { background: white; }
+tbody td { padding: 10px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tbody td:first-child { font-style: italic; font-weight: 600; color: var(--navy); }
+
+p { margin-bottom: 8px; }
+p:last-child { margin-bottom: 0; }
+
+.divider { height: 1px; background: var(--border); margin: 32px 0; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title">AP Gov · SCOTUS Cases</div>
+  <button class="tab-btn active" onclick="show('home')">Overview</button>
+  <button class="tab-btn" onclick="show('federalism')">Federalism</button>
+  <button class="tab-btn" onclick="show('speech')">1st Amend. · Speech</button>
+  <button class="tab-btn" onclick="show('religion')">1st Amend. · Religion</button>
+  <button class="tab-btn" onclick="show('equal')">Equal Protection</button>
+  <button class="tab-btn" onclick="show('due')">Due Process</button>
+  <button class="tab-btn" onclick="show('pairings')">Pairing Tables</button>
+</div>
+
+<!-- ═══════════════════════════════════ HOME -->
+<div id="home" class="page active">
+  <div class="cover-hero">
+    <h1>All 15 Required<br><span>SCOTUS Cases</span></h1>
+    <p>AP United States Government &amp; Politics · Complete exam review guide with constitutional connections, terminology, and case pairings.</p>
+    <div class="cover-meta">
+      <div class="cover-stat"><strong>15</strong><span>Required Cases</span></div>
+      <div class="cover-stat"><strong>5</strong><span>Thematic Groups</span></div>
+      <div class="cover-stat"><strong>1803–2010</strong><span>Case Timeline</span></div>
+    </div>
+  </div>
+
+  <div class="sec-hd" style="margin-top:0">
+    <div class="lbl">Navigate by Theme</div>
+    <h2>Case Groups</h2>
+  </div>
+
+  <div class="theme-grid">
+    <div class="theme-card c3" onclick="show('federalism')">
+      <div class="t-label">Federalism &amp; Judicial Power</div>
+      <h3>Structure of Government</h3>
+      <div class="cases">Marbury · McCulloch · Lopez</div>
+    </div>
+    <div class="theme-card c1" onclick="show('speech')">
+      <div class="t-label">First Amendment</div>
+      <h3>Free Speech &amp; Press</h3>
+      <div class="cases">Schenck · Tinker · NYT v. US · Citizens United</div>
+    </div>
+    <div class="theme-card c2" onclick="show('religion')">
+      <div class="t-label">First Amendment</div>
+      <h3>Free Exercise &amp; Establishment</h3>
+      <div class="cases">Engel v. Vitale · Wisconsin v. Yoder</div>
+    </div>
+    <div class="theme-card c4" onclick="show('equal')">
+      <div class="t-label">14th Amendment</div>
+      <h3>Equal Protection &amp; Voting</h3>
+      <div class="cases">Brown · Baker v. Carr · Shaw v. Reno</div>
+    </div>
+    <div class="theme-card c5" onclick="show('due')">
+      <div class="t-label">Due Process &amp; Incorporation</div>
+      <h3>Rights of the Accused &amp; Privacy</h3>
+      <div class="cases">Gideon · Roe v. Wade · McDonald</div>
+    </div>
+  </div>
+
+  <!-- QUICK REFERENCE TABLE -->
+  <div class="sec-hd">
+    <div class="lbl">All 15 Cases</div>
+    <h2>Quick Reference</h2>
+  </div>
+  <table>
+    <thead><tr>
+      <th>Case</th><th>Year</th><th>Constitutional Hook</th><th>One-Line Ruling</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Marbury v. Madison</td><td>1803</td><td>Art. III · Judicial Review</td><td>Supreme Court can strike down unconstitutional laws.</td></tr>
+      <tr><td>McCulloch v. Maryland</td><td>1819</td><td>Necessary &amp; Proper · Supremacy</td><td>Implied powers exist; states cannot tax federal institutions.</td></tr>
+      <tr><td>Schenck v. United States</td><td>1919</td><td>1st Amendment</td><td>Speech creating a "clear and present danger" is not protected.</td></tr>
+      <tr><td>Brown v. Board of Education</td><td>1954</td><td>14th Amendment · Equal Protection</td><td>Separate educational facilities are inherently unequal.</td></tr>
+      <tr><td>Baker v. Carr</td><td>1962</td><td>14th Amendment · Equal Protection</td><td>Federal courts can hear redistricting cases ("one person, one vote").</td></tr>
+      <tr><td>Engel v. Vitale</td><td>1962</td><td>1st Amendment · Establishment Clause</td><td>State-sponsored school prayer is unconstitutional.</td></tr>
+      <tr><td>Gideon v. Wainwright</td><td>1963</td><td>6th Amendment · 14th (Incorporation)</td><td>States must provide counsel to criminal defendants who cannot afford it.</td></tr>
+      <tr><td>Tinker v. Des Moines</td><td>1969</td><td>1st Amendment</td><td>Students do not shed their rights at the schoolhouse gate.</td></tr>
+      <tr><td>New York Times v. United States</td><td>1971</td><td>1st Amendment · Freedom of Press</td><td>Government cannot impose prior restraint on the press.</td></tr>
+      <tr><td>Wisconsin v. Yoder</td><td>1972</td><td>1st Amendment · Free Exercise</td><td>Compulsory education law violated Amish free exercise rights.</td></tr>
+      <tr><td>Roe v. Wade</td><td>1973</td><td>14th Amendment · Due Process (Privacy)</td><td>Women have a constitutional right to abortion in early pregnancy.</td></tr>
+      <tr><td>Shaw v. Reno</td><td>1993</td><td>14th Amendment · Equal Protection</td><td>Racial gerrymandering is subject to strict scrutiny.</td></tr>
+      <tr><td>United States v. Lopez</td><td>1995</td><td>Commerce Clause · 10th Amendment</td><td>Congress cannot regulate non-economic activity under Commerce Clause.</td></tr>
+      <tr><td>Citizens United v. FEC</td><td>2010</td><td>1st Amendment · Campaign Finance</td><td>Corporate political spending is protected speech.</td></tr>
+      <tr><td>McDonald v. Chicago</td><td>2010</td><td>2nd Amendment · 14th (Incorporation)</td><td>2nd Amendment right to bear arms applies to the states.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════ FEDERALISM -->
+<div id="federalism" class="page">
+  <div class="sec-hd" style="margin-top:0">
+    <div class="lbl">Theme · Federalism &amp; Judicial Power</div>
+    <h2>Structure of Government Cases</h2>
+  </div>
+
+  <!-- MARBURY -->
+  <div class="case">
+    <div class="case-hd" style="background:#1a2744;color:white;">
+      <h3 style="color:white;">Marbury v. Madison</h3>
+      <div class="case-year">1803</div>
+    </div>
+    <div class="case-pills">
+      <span class="pill navy">Judicial Review</span>
+      <span class="pill gold">Article III</span>
+      <span class="pill rust">Separation of Powers</span>
+    </div>
+    <div class="case-body">
+      <div class="case-grid">
+        <div class="cg-block"><label>Chief Justice</label><p>John Marshall</p></div>
+        <div class="cg-block"><label>Decision</label><p>4–0 (Unanimous)</p></div>
+        <div class="cg-block"><label>Constitutional Basis</label><p>Article III; Supremacy Clause</p></div>
+      </div>
+      <div class="subhd">Background</div>
+      <p>In the last hours of John Adams's presidency, Secretary of State John Marshall (the same Marshall who would later write the opinion) signed commissions for "midnight judges" — last-minute judicial appointments. When Jefferson took office, his Secretary of State James Madison refused to deliver the commissions. William Marbury sued, asking the Supreme Court to issue a <em>writ of mandamus</em> ordering Madison to deliver his commission.</p>
+
+      <div class="illus-row">
+        <svg width="160" height="140" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg">
+          <rect width="160" height="140" fill="#f6f1e7"/>
+          <!-- Scales of justice -->
+          <line x1="80" y1="20" x2="80" y2="110" stroke="#1a2744" stroke-width="3"/>
+          <line x1="30" y1="50" x2="130" y2="50" stroke="#1a2744" stroke-width="2.5"/>
+          <circle cx="80" cy="18" r="5" fill="#c9982a"/>
+          <!-- Left pan -->
+          <line x1="30" y1="50" x2="30" y2="70" stroke="#1a2744" stroke-width="1.5"/>
+          <line x1="20" y1="70" x2="40" y2="70" stroke="#1a2744" stroke-width="1.5"/>
+          <rect x="15" y="70" width="30" height="18" fill="#1a2744" rx="2"/>
+          <text x="30" y="83" text-anchor="middle" fill="#c9982a" font-size="8" font-family="monospace">LAW</text>
+          <!-- Right pan -->
+          <line x1="130" y1="50" x2="130" y2="70" stroke="#1a2744" stroke-width="1.5"/>
+          <line x1="120" y1="70" x2="140" y2="70" stroke="#1a2744" stroke-width="1.5"/>
+          <rect x="115" y="70" width="30" height="18" fill="#c9982a" rx="2"/>
+          <text x="130" y="83" text-anchor="middle" fill="white" font-size="7" font-family="monospace">CONST.</text>
+          <!-- Base -->
+          <rect x="65" y="108" width="30" height="6" fill="#1a2744" rx="1"/>
+          <rect x="55" y="113" width="50" height="5" fill="#1a2744" rx="1"/>
+          <text x="80" y="133" text-anchor="middle" fill="#6b5f48" font-size="9" font-style="italic">Judicial Review</text>
+        </svg>
+        <div class="illus-cap">The doctrine of <strong>judicial review</strong> — established by Marbury — gives the Supreme Court the power to weigh any law against the Constitution. When the law doesn't balance, the Court strikes it down.</div>
+      </div>
+
+      <div class="ruling">
+        <p><strong>Ruling:</strong> The Court ruled that Marbury was entitled to his commission, but that the section of the Judiciary Act of 1789 that gave the Supreme Court original jurisdiction to issue writs of mandamus was unconstitutional. Marshall established that it is "emphatically the province and duty of the judicial department to say what the law is." The Court can invalidate any law that conflicts with the Constitution.</p>
+      </div>
+
+      <div class="subhd">Why It Matters</div>
+      <p>Marbury established <strong>judicial review</strong> — arguably the most important power the Court has. It is the foundation of the entire constitutional order. Every time a court strikes down a law, it is exercising the power Marshall claimed in 1803. Notably, Marshall gave the political victory to Jefferson (Marbury didn't get his commission) while claiming enormous institutional power for the judiciary.</p>
+
+      <div class="subhd">Key Terms</div>
+      <div class="terms">
+        <div class="term"><dt>Judicial Review</dt><dd>The power of courts to examine laws and executive actions and strike them down if they conflict with the Constitution.</dd></div>
+        <div class="term"><dt>Writ of Mandamus</dt><dd>A court order directing a government official to perform a required duty.</dd></div>
+        <div class="term"><dt>Original Jurisdiction</dt><dd>A court's authority to hear a case for the first time, as opposed to reviewing a lower court's decision (appellate jurisdiction).</dd></div>
+        <div class="term"><dt>Judicial Activism</dt><dd>The practice of courts interpreting the Constitution broadly to influence policy — Marbury is the foundational example.</dd></div>
+      </div>
+
+      <!-- Constitutional Chart -->
+      <div class="clause-chart">
+        <h4>Constitutional Relationship: Marbury v. Madison</h4>
+        <svg width="100%" height="130" viewBox="0 0 700 130" xmlns="http://www.w3.org/2000/svg" font-family="'DM Sans', sans-serif">
+          <defs><marker id="ar" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#c9982a"/></marker></defs>
+          <rect x="10" y="35" width="130" height="55" fill="#1a2744" rx="3"/>
+          <text x="75" y="57" text-anchor="middle" fill="#c9982a" font-size="9" font-family="monospace">ARTICLE III</text>
+          <text x="75" y="73" text-anchor="middle" fill="white" font-size="12">Judicial Power</text>
+          <text x="75" y="88" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">of the United States</text>
+          <line x1="140" y1="62" x2="180" y2="62" stroke="#c9982a" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="180" y="35" width="150" height="55" fill="#1a2744" rx="3"/>
+          <text x="255" y="57" text-anchor="middle" fill="#c9982a" font-size="9" font-family="monospace">JUDICIARY ACT 1789</text>
+          <text x="255" y="73" text-anchor="middle" fill="white" font-size="12">Expanded Original</text>
+          <text x="255" y="88" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">Jurisdiction</text>
+          <line x1="330" y1="62" x2="370" y2="62" stroke="#c9982a" stroke-width="2" marker-end="url(#ar)"/>
+          <text x="350" y="55" text-anchor="middle" fill="#8b2e14" font-size="11">✗ conflict</text>
+          <rect x="370" y="20" width="160" height="90" fill="#8b2e14" rx="3"/>
+          <text x="450" y="47" text-anchor="middle" fill="#e8b94a" font-size="9" font-family="monospace">MARBURY (1803)</text>
+          <text x="450" y="65" text-anchor="middle" fill="white" font-size="13" font-weight="bold">JUDICIAL</text>
+          <text x="450" y="83" text-anchor="middle" fill="white" font-size="13" font-weight="bold">REVIEW</text>
+          <text x="450" y="101" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">Established</text>
+          <line x1="530" y1="62" x2="570" y2="62" stroke="#c9982a" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="570" y="35" width="120" height="55" fill="#3d5a3e" rx="3"/>
+          <text x="630" y="57" text-anchor="middle" fill="#e8b94a" font-size="9" font-family="monospace">RESULT</text>
+          <text x="630" y="73" text-anchor="middle" fill="white" font-size="11">Courts can</text>
+          <text x="630" y="87" text-anchor="middle" fill="white" font-size="11">void any law</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- McCULLOCH -->
+  <div class="case">
+    <div class="case-hd" style="background:#1a2744;color:white;">
+      <h3 style="color:white;">McCulloch v. Maryland</h3>
+      <div class="case-year">1819</div>
+    </div>
+    <div class="case-pills">
+      <span class="pill navy">Implied Powers</span>
+      <span class="pill gold">Necessary &amp; Proper</span>
+      <span class="pill sage">Supremacy Clause</span>
+    </div>
+    <div class="case-body">
+      <div class="case-grid">
+        <div class="cg-block"><label>Chief Justice</label><p>John Marshall</p></div>
+        <div class="cg-block"><label>Decision</label><p>9–0 (Unanimous)</p></div>
+        <div class="cg-block"><label>Constitutional Basis</label><p>Art. I §8 Cl. 18; Art. VI Supremacy</p></div>
+      </div>
+      <div class="subhd">Background</div>
+      <p>Congress chartered the Second Bank of the United States in 1816. Maryland, hostile to the Bank's power, imposed a tax on any bank not chartered by the state — targeting the federal Bank specifically. James McCulloch, the Bank's Baltimore cashier, refused to pay. Two questions reached the Court: Does Congress have the authority to create a bank? Can a state tax a federal institution?</p>
+      <div class="ruling">
+        <p><strong>Ruling:</strong> Yes to Question 1, No to Question 2. Congress has implied powers to create a bank under the Necessary and Proper Clause. The enumerated powers of taxation and currency regulation imply the power to create a bank as a means to those ends. Maryland cannot tax the Bank — "the power to tax involves the power to destroy," and states cannot destroy federal institutions. Federal law is supreme under the Supremacy Clause.</p>
+      </div>
+      <div class="subhd">Why It Matters</div>
+      <p>McCulloch is the foundation of the implied powers doctrine, allowing Congress to act far beyond the letter of Article I. It fundamentally shifted the balance toward a stronger national government. Every major expansion of federal power — from the New Deal to the modern regulatory state — rests on the logic Marshall established here.</p>
+      <div class="subhd">Key Terms</div>
+      <div class="terms">
+        <div class="term"><dt>Implied Powers</dt><dd>Powers not explicitly listed in the Constitution but reasonably inferred from the enumerated powers via the Necessary and Proper Clause.</dd></div>
+        <div class="term"><dt>Necessary &amp; Proper Clause</dt><dd>Article I, §8, Clause 18 — gives Congress the power to make all laws "necessary and proper" for executing its enumerated powers. Also called the "elastic clause."</dd></div>
+        <div class="term"><dt>Supremacy Clause</dt><dd>Article VI — establishes that the Constitution and federal law are the supreme law of the land, overriding conflicting state law.</dd></div>
+        <div class="term"><dt>Enumerated Powers</dt><dd>Powers explicitly listed in the Constitution — e.g., taxation, coining money, declaring war. Contrasted with implied powers.</dd></div>
+      </div>
+      <div class="clause-chart">
+        <h4>Implied Powers Flow: McCulloch v. Maryland</h4>
+        <svg width="100%" height="130" viewBox="0 0 700 130" xmlns="http://www.w3.org/2000/svg" font-family="'DM Sans', sans-serif">
+          <defs><marker id="ar2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#c9982a"/></marker></defs>
+          <rect x="10" y="35" width="140" height="55" fill="#1a2744" rx="3"/>
+          <text x="80" y="57" text-anchor="middle" fill="#c9982a" font-size="9" font-family="monospace">ART. I §8</text>
+          <text x="80" y="72" text-anchor="middle" fill="white" font-size="12">Enumerated</text>
+          <text x="80" y="86" text-anchor="middle" fill="white" font-size="12">Powers</text>
+          <text x="175" y="60" text-anchor="middle" fill="#6b5f48" font-size="13">+</text>
+          <line x1="150" y1="62" x2="190" y2="62" stroke="#c9982a" stroke-width="2" marker-end="url(#ar2)"/>
+          <rect x="190" y="35" width="155" height="55" fill="#1a2744" rx="3"/>
+          <text x="267" y="57" text-anchor="middle" fill="#c9982a" font-size="9" font-family="monospace">ART. I §8 CL. 18</text>
+          <text x="267" y="72" text-anchor="middle" fill="white" font-size="12">Necessary &amp;</text>
+          <text x="267" y="86" text-anchor="middle" fill="white" font-size="12">Proper Clause</text>
+          <line x1="345" y1="62" x2="385" y2="62" stroke="#c9982a" stroke-width="2" marker-end="url(#ar2)"/>
+          <rect x="385" y="20" width="150" height="90" fill="#8b2e14" rx="3"/>
+          <text x="460" y="47" text-anchor="middle" fill="#e8b94a" font-size="9" font-family="monospace">McCULLOCH</text>
+          <text x="460" y="65" text-anchor="middle" fill="white" font-size="13" font-weight="bold">IMPLIED</text>
+          <text x="460" y="81" text-anchor="middle" fill="white" font-size="13" font-weight="bold">POWERS</text>
+          <text x="460" y="98" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="10">+ Supremacy</text>
+          <line x1="535" y1="62" x2="575" y2="62" stroke="#c9982a" stroke-width="2" marker-end="url(#ar2)"/>
+          <rect x="575" y="35" width="115" height="55" fill="#1a4444" rx="3"/>
+          <text x="632" y="55" text-anchor="middle" fill="#e8b94a" font-size="9" font-family="monospace">RESULT</text>
+          <text x="632" y="70" text-anchor="middle" fill="white" font-size="11">Federal power</text>
+          <text x="632" y="84" text-anchor="middle" fill="white" font-size="11">expands broadly</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOPEZ -->
+  <div class="case">
+    <div class="case-hd" style="background:#1a2744;color:white;">
+      <h3 style="color:white;">United States v. Lopez</h3>
+      <div class="case-year">1995</div>
+    </div>
+    <div class="case-pills">
+      <span class="pill navy">Commerce Clause</span>
+      <span class="pill gold">10th Amendment</span>
+      <span class="pill rust">Reserved Powers</span>
+    </div>
+    <div class="case-body">
+      <div class="case-grid">
+        <div class="cg-block"><label>Chief Justice</label><p>William Rehnquist</p></div>
+        <div class="cg-block"><label>Decision</label><p>5–4</p></div>
+        <div class="cg-block"><label>Constitutional Basis</label><p>Commerce Clause (Art. I §8 Cl. 3); 10th Amendment</p></div>
+      </div>
+      <div class="subhd">Background</div>
+      <p>Alfonso Lopez, a 12th grader in San Antonio, brought a concealed handgun to school. He was charged under the federal Gun-Free School Zones Act of 1990, which made it a federal crime to knowingly possess a firearm in a school zone. Lopez argued that Congress had no constitutional authority to pass the law — carrying a gun near a school was not "commerce."</p>
+      <div class="ruling">
+        <p><strong>Ruling:</strong> 5–4 for Lopez. The Gun-Free School Zones Act exceeded Congress's Commerce Clause authority. Carrying a gun near a school is not an economic activity, does not substantially affect interstate commerce, and thus falls outside Congress's enumerated powers. This was the first time in 60 years the Court struck down a federal law for exceeding Commerce Clause limits.</p>
+      </div>
+      <div class="subhd">Why It Matters</div>
+      <p>Lopez drew a meaningful — if limited — boundary around federal power. It reaffirmed that the Commerce Clause is not unlimited and that some matters are reserved to the states under the 10th Amendment. It directly counters <em>McCulloch</em>'s expansive logic and signals that not every issue with any connection to the economy is federal territory. Gun control near schools, the Court held, is a local matter.</p>
+      <div class="subhd">Key Terms</div>
+      <div class="terms">
+        <div class="term"><dt>Commerce Clause</dt><dd>Article I, §8, Clause 3 — gives Congress the power to regulate commerce "among the several states." Has been the primary basis for federal regulatory expansion since the New Deal.</dd></div>
+        <div class="term"><dt>10th Amendment</dt><dd>Reserves to the states (or the people) all powers not delegated to the federal government. The constitutional basis for states' rights arguments.</dd></div>
+        <div class="term"><dt>Substantial Effects Test</dt><dd>The standard the Court uses to determine if an activity is close enough to interstate commerce to fall under congressional regulation.</dd></div>
+        <div class="term"><dt>Reserved Powers</dt><dd>Powers held by state governments under the 10th Amendment — education, local law enforcement, family law, land use.</dd></div>
+      </div>
+      <div class="clause-chart">
+        <h4>Commerce Clause Limits: United States v. Lopez</h4>
+        <svg width="100%" height="150" viewBox="0 0 700 150" xmlns="http://www.w3.org/2000/svg" font-family="'DM Sans', sans-serif">
+          <rect x="10" y="10" width="680" height="130" fill="#f6f1e7" rx="4" stroke="#d8cdb8"/>
+          <!-- Federal zone -->
+          <rect x="30" y="30" width="280" height="90" fill="#1a2744" rx="3" opacity="0.9"/>
+          <text x="170" y="58" text-anchor="middle" fill="#c9982a" font-size="10" font-family="monospace">CONGRESS CAN REGULATE</text>
+          <text x="170" y="76" text-anchor="middle" fill="white" font-size="11">Economic activity with</text>
+          <text x="170" y="91" text-anchor="middle" fill="white" font-size="11">substantial effect on</text>
+          <text x="170" y="106" text-anchor="middle" fill="white" font-size="11">interstate commerce</text>
+          <!-- State zone -->
+          <rect x="390" y="30" width="280" height="90" fill="#3d5a3e" rx="3" opacity="0.9"/>
+          <text x="530" y="58" text-anchor="middle" fill="#e8b94a" font-size="10" font-family="monospace">STATES RETAIN CONTROL</text>
+          <text x="530" y="76" text-anchor="middle" fill="white" font-size="11">Local, non-economic</text>
+          <text x="530" y="91" text-anchor="middle" fill="white" font-size="11">activity — e.g., gun</text>
+          <text x="530" y="106" text-anchor="middle" fill="white" font-size="11">possession near schools</text>
+          <!-- Divider -->
+          <line x1="350" y1="25" x2="350" y2="125" stroke="#8b2e14" stroke-width="2.5" stroke-dasharray="5,3"/>
+          <text x="350" y="143" text-anchor="middle" fill="#8b2e14" font-size="10" font-family="monospace">← LOPEZ DRAWS THIS LINE →</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ SPEECH -->
+<div id="speech" class="page">
+  <div class="sec-hd" style="margin-top:0">
+    <div class="lbl">Theme · First Amendment</div>
+    <h2>Free Speech &amp; Freedom of the Press</h2>
+  </div>
+
+  <!-- SCHENCK -->
+  <div class="case">
+    <div class="case-hd" style="background:#1a4a6e;color:white;">
+      <h3 style="color:white;">Schenck v. United States</h3><div class="case-year" style="color:#e8b94a;">1919</div>
+    </div>
+    <div class="case-pills"><span class="pill a1">1st Amendment</span><span class="pill navy">Free Speech</span><span class="pill rust">Clear &amp; Present Danger</span></div>
+    <div class="case-body">
+      <div class="case-grid">
+        <div class="cg-block"><label>Justice</label><p>Oliver Wendell Holmes</p></div>
+        <div class="cg-block"><label>Decision</label><p>9–0 (Unanimous)</p></div>
+        <div class="cg-block"><label>Context</label><p>WWI; Espionage Act of 1917</p></div>
+      </div>
+      <div class="subhd">Background</div>
+      <p>Charles Schenck, secretary of the Socialist Party, mailed leaflets to men drafted into WWI military service urging them to resist the draft. He was convicted under the Espionage Act for obstructing military recruitment. Schenck argued the law violated his First Amendment right to free speech.</p>
+      <div class="ruling">
+        <p><strong>Ruling:</strong> Conviction upheld. The First Amendment does not protect speech that creates a "clear and present danger." Holmes wrote the famous analogy: "The most stringent protection of free speech would not protect a man in falsely shouting fire in a theatre." In wartime, anti-draft speech posed a sufficient danger to justify limits on expression.</p>
+      </div>
+      <div class="subhd">Why It Matters</div>
+      <p>Schenck established that free speech is not absolute — context matters. The "clear and present danger" test became the standard for evaluating when speech can be limited. Though the Court has since modified this test (Brandenburg v. Ohio raised the bar significantly), <em>Schenck</em> remains the foundational case for the principle that speech can be regulated when it poses genuine danger.</p>
+      <div class="subhd">Key Terms</div>
+      <div class="terms">
+        <div class="term"><dt>Clear &amp; Present Danger Test</dt><dd>Speech may be restricted if it creates an immediate, serious risk of illegal action. Established by Holmes in Schenck.</dd></div>
+        <div class="term"><dt>Espionage Act (1917)</dt><dd>Federal law making it a crime to interfere with military operations, recruitment, or loyalty during wartime.</dd></div>
+        <div class="term"><dt>Prior Restraint</dt><dd>Government action that prevents speech before it occurs (as opposed to punishing it after). Generally presumed unconstitutional — see NYT v. US.</dd></div>
+        <div class="term"><dt>Absolutism (1st Amend.)</dt><dd>The view that the 1st Amendment permits no restrictions on speech. Schenck explicitly rejects this view.</dd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TINKER -->
+  <div class="case">
+    <div class="case-hd" style="background:#1a4a6e;color:white;">
+      <h3 style="color:white;">Tinker v. Des Moines Independent Community School District</h3><div class="case-year" style="color:#e8b94a;">1969</div>
+    </div>
+    <div class="case-pills"><span class="pill a1">1st Amendment</span><span class="pill navy">Student Speech</span><span class="pill sage">Symbolic Speech</span></div>
+    <div class="case-body">
+      <div class="case-grid">
+        <div class="cg-block"><label>Justice</label><p>Abe Fortas (majority)</p></div>
+        <div class="cg-block"><label>Decision</label><p>7–2</p></div>
+        <div class="cg-block"><label>Context</label><p>Vietnam War protests; public school</p></div>
+      </div>
+      <div class="subhd">Background</div>
+      <p>John and Mary Beth Tinker and a friend wore black armbands to their Des Moines public school to protest the Vietnam War. School officials, anticipating disruption, had preemptively banned armbands. The students were suspended. Their families sued, arguing the ban violated the First Amendment.</p>
+      <div class="ruling">
+        <p><strong>Ruling:</strong> 7–2 for the Tinkers. Students and teachers do not "shed their constitutional rights at the schoolhouse gate." Schools may only restrict student speech if it causes substantial disruption to school operations or interferes with the rights of others. Wearing armbands was pure symbolic speech that caused no disruption.</p>
+      </div>
+      <div class="subhd">Why It Matters</div>
+      <p>Tinker is the landmark case for student free speech rights. It established that symbolic speech — expression through conduct — is protected under the First Amendment. The "substantial disruption" standard is still the governing rule for student speech in public schools. Compare with <em>Hazelwood v. Kuhlmeier</em> (non-required), which later allowed more school control over school-sponsored speech.</p>
+      <div class="subhd">Key Terms</div>
+      <div class="terms">
+        <div class="term"><dt>Symbolic Speech</dt><dd>Expression through conduct rather than words — e.g., wearing armbands, burning flags. Protected under the 1st Amendment.</dd></div>
+        <div class="term"><dt>Substantial Disruption Standard</dt><dd>Schools may restrict speech only if it materially disrupts school activities. The test from Tinker.</dd></div>
+        <div class="term"><dt>In Loco Parentis</dt><dd>Latin for "in place of the parent." Schools have traditionally had authority over students on this basis — Tinker limits this authority.</dd></div>
+        <div class="term"><dt>Pure Speech</dt><dd>Direct verbal or written communication, as opposed to symbolic speech through conduct.</dd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NYT v US -->
+  <div class="case">
+    <div class="case-hd" style="background:#1a4a6e;color:white;">
+      <h3 style="color:white;">New York Times Co. v. United States</h3><div class="case-year" style="color:#e8b94a;">1971</div>
+    </div>
+    <div class="case-pills"><span class="pill a1">1st Amendment</span><span class="pill navy">Freedom of Press</span><span class="pill rust">Prior Restraint</span></div>
+    <div class="case-body">
+      <div class="case-grid">
+        <div class="cg-block"><label>Decision</label><p>6–3 (Per curiam)</p></div>
+        <div class="cg-block"><label>Context</label><p>Vietnam War; Pentagon Papers</p></div>
+        <div class="cg-block"><label>Constitutional Basis</label><p>1st Amendment — Press</p></div>
+      </div>
+      <div class="subhd">Background</div>
+      <p>Daniel Ellsberg, a military analyst, leaked a top-secret Defense Department study of U.S. involvement in Vietnam — the "Pentagon Papers" — to the New York Times and Washington Post. The Nixon administration sought court orders preventing publication, arguing national security would be endangered. The newspapers argued the government had no right to stop publication in advance.</p>
+      <div class="ruling">
+        <p><strong>Ruling:</strong> 6–3 for the newspapers. The government failed to meet the "heavy burden" required to justify prior restraint. The First Amendment creates a strong presumption against any government censorship of the press before publication. The government must show that publication would cause direct, immediate, and irreparable harm — a standard it did not meet here.</p>
+      </div>
+      <div class="subhd">Why It Matters</div>
+      <p>This case is the gold standard for press freedom against government censorship. It established that prior restraint — stopping publication before it occurs — is presumptively unconstitutional. The ruling protects the press's ability to publish information of public concern even when the government claims national security justification.</p>
+      <div class="subhd">Key Terms</div>
+      <div class="terms">
+        <div class="term"><dt>Prior Restraint</dt><dd>A government action preventing publication or speech before it occurs. The Court treats this as the most serious form of censorship — there is a heavy presumption against it.</dd></div>
+        <div class="term"><dt>Pentagon Papers</dt><dd>A secret Defense Dept. history revealing the government had misled the public about Vietnam. Their publication sparked the constitutional crisis in this case.</dd></div>
+        <div class="term"><dt>National Security Exception</dt><dd>Theoretical basis for restricting press freedom — the government must prove immediate, grave harm. The burden is very high.</dd></div>
+        <div class="term"><dt>Per Curiam Opinion</dt><dd>A court opinion issued in the name of the Court as a whole, without a named author. Used here due to the urgency of the case.</dd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CITIZENS UNITED -->
+  <div class="case">
+    <div class="case-hd" style="background:#1a4a6e;color:white;">
+      <h3 style="color:white;">Citizens United v. Federal Election Commission</h3><div class="case-year" style="color:#e8b94a;">2010</div>
+    </div>
+    <div class="case-pills"><span class="pill a1">1st Amendment</span><span class="pill navy">Campaign Finance</span><span class="pill gold">Corporate Speech</span></div>
+    <div class="case-body">
+      <div class="case-grid">
+        <div class="cg-block"><label>Justice</label><p>Anthony Kennedy (majority)</p></div>
+        <div class="cg-block"><label>Decision</label><p>5–4</p></div>
+        <div class="cg-block"><label>Constitutional Basis</label><p>1st Amendment; Bipartisan Campaign Reform Act</p></div>
+      </div>
+      <div class="subhd">Background</div>
+      <p>Citizens United, a conservative nonprofit, produced a critical documentary about Hillary Clinton and wanted to air it during the 2008 primary season. The Bipartisan Campaign Reform Act (McCain-Feingold Act, 2002) prohibited corporations from using general treasury funds for "electioneering communications" within 30 days of a primary or 60 days of a general election. Citizens United challenged the restriction as a violation of the First Amendment.</p>
+      <div class="ruling">
+        <p><strong>Ruling:</strong> 5–4 for Citizens United. The government cannot restrict independent political expenditures by corporations, associations, or labor unions. Political speech does not lose First Amendment protection simply because its source is a corporation rather than an individual. However, the Court left intact the ban on direct contributions to candidates.</p>
+      </div>
+      <div class="subhd">Why It Matters</div>
+      <p>Citizens United effectively opened the door to Super PACs and dramatically increased the role of outside money in American elections. It rests on two contested premises: that corporations have First Amendment speech rights, and that money equals speech. Critics argue it gave wealthy interests disproportionate influence in democracy; supporters argue it protected political expression from government censorship.</p>
+      <div class="subhd">Key Terms</div>
+      <div class="terms">
+        <div class="term"><dt>Electioneering Communication</dt><dd>Broadcast ads that mention a federal candidate within 30/60 days of an election. Restricted by McCain-Feingold; struck down as applied to independent expenditures by Citizens United.</dd></div>
+        <div class="term"><dt>Independent Expenditure</dt><dd>Political spending not coordinated with a candidate's campaign. Citizens United held these cannot be limited.</dd></div>
+        <div class="term"><dt>Super PAC</dt><dd>A political action committee that can raise and spend unlimited funds on independent expenditures, enabled by Citizens United.</dd></div>
+        <div class="term"><dt>Corporate Personhood</dt><dd>The legal concept that corporations have some constitutional rights — Citizens United extended 1st Amendment speech protections to corporate political spending.</dd></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ RELIGION -->
+<div id="religion" class="page">
+  <div class="sec-hd" style="margin-top:0">
+    <div class="lbl">Theme · First Amendment</div>
+    <h2>Establishment &amp; Free Exercise of Religion</h2>
+  </div>
+
+  <div class="clause-chart">
+    <h4>The Two Religion Clauses of the First Amendment</h4>
+    <svg width="100%" height="110" viewBox="0 0 700 110" xmlns="http://www.w3.org/2000/svg" font-family="'DM Sans', sans-serif">
+      <rect x="10" y="10" width="680" height="90" fill="#f6f1e7" rx="4" stroke="#d8cdb8"/>
+      <rect x="30" y="25" width="300" height="60" fill="#1a4a6e" rx="3"/>
+      <text x="180" y="48" text-anchor="middle" fill="#e8b94a" font-size="9.5" font-family="monospace">ESTABLISHMENT CLAUSE</text>
+      <text x="180" y="64" text-anchor="middle" fill="white" font-size="11">Government CANNOT promote,</text>
+      <text x="180" y="78" text-anchor="middle" fill="white" font-size="11">endorse, or fund religion</text>
+      <text x="350" y="60" text-anchor="middle" fill="#6b5f48" font-size="20">·</text>
+      <rect x="370" y="25" width="300" height="60" fill="#5a2d6e" rx="3"/>
+      <text x="520" y="48" text-anchor="middle" fill="#e8b94a" font-size="9.5" font-family="monospace">FREE EXERCISE CLAUSE</text>
+      <text x="520" y="64" text-anchor="middle" fill="white" font-size="11">Government CANNOT prohibit</text>
+      <text x="520" y="78" text-anchor="middle" fill="white" font-size="11">the practice of religion</text>
+    </svg>
+  </div>
+
+  <!-- ENGEL -->
+  <div class="case">
+    <div class="case-hd" style="background:#5a2d6e;color:white;">
+      <h3 style="color:white;">Engel v. Vitale</h3><div class="case-year" style="color:#e8b94a;">1962</div>
+    </div>
+    <div class="case-pills"><span class="pill a1">1st Amendment</span><span class="pill a2" style="background:#5a2d6e;">Establishment Clause</span><span class="pill navy">14th — Incorporation</span></div>
+    <div class="case-body">
+      <div class="case-grid">
+        <div class="cg-block"><label>Justice</label><p>Hugo Black (majority)</p></div>
+        <div class="cg-block"><label>Decision</label><p>6–1</p></div>
+        <div class="cg-block"><label>Constitutional Basis</label><p>1st Amendment Establishment Clause via 14th</p></div>
+      </div>
+      <div class="subhd">Background</div>
+      <p>The New York State Board of Regents composed a short, nondenominational prayer for recitation in public schools at the start of each day: "Almighty God, we acknowledge our dependence upon Thee, and we beg Thy blessings upon us, our parents, our teachers and our Country." Parents of students in Hyde Park, New York challenged the prayer as a violation of the First Amendment's Establishment Clause.</p>
+      <div class="ruling">
+        <p><strong>Ruling:</strong> 6–1 for Engel. State-sponsored prayer in public schools violates the Establishment Clause. It is no defense that the prayer is brief, nondenominational, or voluntary. The government has no business composing official prayers for any group of citizens to recite.</p>
+      </div>
+      <div class="subhd">Why It Matters</div>
+      <p>Engel is the foundational school prayer case. It drew a hard line between government and religion in public education. The ruling continues to generate controversy — prayer organized or led by school officials remains prohibited, though student-initiated private prayer is protected.</p>
+      <div class="subhd">Key Terms</div>
+      <div class="terms">
+        <div class="term"><dt>Establishment Clause</dt><dd>1st Amendment prohibition on government establishment of religion — no state church, no state-sponsored religious activity.</dd></div>
+        <div class="term"><dt>Lemon Test</dt><dd>Three-part test (from Lemon v. Kurtzman, 1971) for Establishment Clause cases: (1) secular purpose, (2) neither advances nor inhibits religion, (3) no excessive government entanglement. Still referenced though partially replaced.</dd></div>
+        <div class="term"><dt>Incorporation Doctrine</dt><dd>The process by which the Supreme Court has applied the Bill of Rights to the states via the 14th Amendment's Due Process Clause.</dd></div>
+        <div class="term"><dt>Nondenominational</dt><dd>Not specific to any religious tradition. The Court held this does not save a state-composed prayer from Establishment Clause problems.</dd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YODER -->
+  <div class="case">
+    <div class="case-hd" style="background:#5a2d6e;color:white;">
+      <h3 style="color:white;">Wisconsin v. Yoder</h3><div class="case-year" style="color:#e8b94a;">1972</div>
+    </div>
+    <div class="case-pills"><span class="pill a1">1st Amendment</span><span class="pill a2" style="background:#5a2d6e;">Free Exercise</span><span class="pill sage">Parental Rights</span></div>
+    <div class="case-body">
+      <div class="case-grid">
+        <div class="cg-block"><label>Chief Justice</label><p>Warren Burger (majority)</p></div>
+        <div class="cg-block"><label>Decision</label><p>7–0</p></div>
+        <div class="cg-block"><label>Constitutional Basis</label><p>1st Amendment Free Exercise Clause</p></div>
+      </div>
+      <div class="subhd">Background</div>
+      <p>Jonas Yoder and other Amish parents in Wisconsin refused to send their children to school beyond 8th grade, contrary to Wisconsin's compulsory education law requiring attendance until age 16. The Amish argued that high school education exposed their children to values conflicting with their religious way of life and would destroy their tight-knit agrarian community. They were fined and convicted.</p>
+      <div class="ruling">
+        <p><strong>Ruling:</strong> 7–0 for Yoder. The state's interest in compulsory education, while legitimate, was not compelling enough to override the Amish community's Free Exercise rights. The Amish had a long history of self-sufficiency and the children received vocational religious training — the state's interest in two additional years of formal schooling was insufficient to justify this burden on religious practice.</p>
+      </div>
+      <div class="subhd">Why It Matters</div>
+      <p>Yoder is the landmark case for religious exemptions from generally applicable laws. It established that if a law substantially burdens sincere religious practice, the government must show a compelling interest that cannot be achieved through less restrictive means. This balancing test is central to Free Exercise jurisprudence.</p>
+      <div class="subhd">Key Terms</div>
+      <div class="terms">
+        <div class="term"><dt>Free Exercise Clause</dt><dd>1st Amendment protection of the right to practice one's religion without government interference.</dd></div>
+        <div class="term"><dt>Compelling Interest Test</dt><dd>If government substantially burdens religious exercise, it must demonstrate a compelling (very strong) government interest pursued through the least restrictive means.</dd></div>
+        <div class="term"><dt>Religious Exemption</dt><dd>An exception from a generally applicable law granted because compliance would violate sincerely held religious beliefs.</dd></div>
+        <div class="term"><dt>Sincerely Held Belief</dt><dd>Courts do not evaluate whether a belief is correct or mainstream — only whether the believer genuinely holds it.</dd></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ EQUAL PROTECTION -->
+<div id="equal" class="page">
+  <div class="sec-hd" style="margin-top:0">
+    <div class="lbl">Theme · 14th Amendment</div>
+    <h2>Equal Protection &amp; Political Representation</h2>
+  </div>
+
+  <!-- BROWN -->
+  <div class="case">
+    <div class="case-hd" style="background:#6e3d1a;color:white;">
+      <h3 style="color:white;">Brown v. Board of Education</h3><div class="case-year" style="color:#e8b94a;">1954</div>
+    </div>
+    <div class="case-pills"><span class="pill a14">14th Amendment</span><span class="pill rust">Equal Protection</span><span class="pill navy">Desegregation</span></div>
+    <div class="case-body">
+      <div class="case-grid">
+        <div class="cg-block"><label>Chief Justice</label><p>Earl Warren (unanimous)</p></div>
+        <div class="cg-block"><label>Decision</label><p>9–0 (Unanimous)</p></div>
+        <div class="cg-block"><label>Overturned</label><p>Plessy v. Ferguson (1896)</p></div>
+      </div>
+      <div class="subhd">Background</div>
+      <p>Linda Brown, a Black third-grader in Topeka, Kansas, was denied admission to an all-white school near her home and required to travel to a distant segregated Black school. Her father, Oliver Brown, joined a class-action suit against the school board. The NAACP Legal Defense Fund, led by Thurgood Marshall, argued that racially separate schools were inherently unequal. The case was consolidated with similar challenges from South Carolina, Virginia, and Delaware.</p>
+      <div class="ruling">
+        <p><strong>Ruling:</strong> Unanimous for Brown. "Separate educational facilities are inherently unequal." Racial segregation in public schools violates the Equal Protection Clause of the 14th Amendment. The Court explicitly rejected the "separate but equal" doctrine of <em>Plessy v. Ferguson</em> (1896), citing psychological harm to Black children as evidence that separation itself conveys inferiority.</p>
+      </div>
+      <div class="subhd">Why It Matters</div>
+      <p>Brown is the most important civil rights decision in American history. It dismantled the legal foundation of Jim Crow segregation and launched the modern civil rights movement. Warren's unanimous ruling was carefully crafted to be unambiguous and leave no room for the Court's legitimacy to be questioned. Its implementation (Brown II) was notoriously slow, but its moral authority was transformative.</p>
+      <div class="subhd">Key Terms</div>
+      <div class="terms">
+        <div class="term"><dt>Equal Protection Clause</dt><dd>14th Amendment provision requiring states to provide equal protection of the laws to all persons within their jurisdiction.</dd></div>
+        <div class="term"><dt>Separate but Equal</dt><dd>Doctrine from Plessy v. Ferguson (1896) holding that racial segregation was constitutional so long as facilities were equal. Brown overturned this.</dd></div>
+        <div class="term"><dt>De Jure Segregation</dt><dd>Segregation imposed by law. Brown addressed this directly. Contrast with de facto segregation (by practice without explicit law).</dd></div>
+        <div class="term"><dt>Strict Scrutiny</dt><dd>The highest level of judicial review — applied when a law discriminates based on race. Government must show a compelling interest and narrow tailoring.</dd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BAKER v CARR -->
+  <div class="case">
+    <div class="case-hd" style="background:#6e3d1a;color:white;">
+      <h3 style="color:white;">Baker v. Carr</h3><div class="case-year" style="color:#e8b94a;">1962</div>
+    </div>
+    <div class="case-pills"><span class="pill a14">14th Amendment</span><span class="pill navy">Reapportionment</span><span class="pill gold">Political Questions</span></div>
+    <div class="case-body">
+      <div class="case-grid">
+        <div class="cg-block"><label>Justice</label><p>William Brennan (majority)</p></div>
+        <div class="cg-block"><label>Decision</label><p>6–2</p></div>
+        <div class="cg-block"><label>Constitutional Basis</label><p>14th Amendment Equal Protection</p></div>
+      </div>
+      <div class="subhd">Background</div>
+      <p>Tennessee had not redrawn its legislative district lines since 1901, despite massive population shifts. Urban voters were severely underrepresented — some rural districts with small populations had the same legislative representation as urban districts with many times more people. Charles Baker, a Memphis voter, sued Secretary of State Joe Carr, arguing this violated equal protection. Lower courts dismissed the case as a nonjusticiable "political question."</p>
+      <div class="ruling">
+        <p><strong>Ruling:</strong> 6–2 for Baker. Reapportionment cases are justiciable — federal courts can hear them. The Equal Protection Clause provides a judicial standard for measuring whether districts are fair. The "political question doctrine" does not bar courts from redistricting cases. This decision opened the door to "one person, one vote."</p>
+      </div>
+      <div class="subhd">Why It Matters</div>
+      <p>Baker gave federal courts jurisdiction over legislative apportionment for the first time. It directly led to <em>Reynolds v. Sims</em> (1964), which required state legislative districts to be substantially equal in population ("one person, one vote"). Baker fundamentally reshaped American democracy by requiring legislative maps to reflect actual population distribution.</p>
+      <div class="subhd">Key Terms</div>
+      <div class="terms">
+        <div class="term"><dt>Reapportionment</dt><dd>Redrawing legislative district boundaries to reflect population changes, typically after a census.</dd></div>
+        <div class="term"><dt>Political Question Doctrine</dt><dd>The principle that certain questions are better left to the political branches (Congress/President) and courts should not decide them. Baker limited this doctrine.</dd></div>
+        <div class="term"><dt>Justiciable</dt><dd>A legal dispute that is appropriate for a court to resolve. The opposite is "nonjusticiable" (a political question courts will not decide).</dd></div>
+        <div class="term"><dt>One Person, One Vote</dt><dd>The principle that legislative districts must be roughly equal in population so each vote carries equal weight. Baker opened the door; Reynolds v. Sims established it.</dd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHAW v RENO -->
+  <div class="case">
+    <div class="case-hd" style="background:#6e3d1a;color:white;">
+      <h3 style="color:white;">Shaw v. Reno</h3><div class="case-year" style="color:#e8b94a;">1993</div>
+    </div>
+    <div class="case-pills"><span class="pill a14">14th Amendment</span><span class="pill rust">Racial Gerrymandering</span><span class="pill navy">Strict Scrutiny</span></div>
+    <div class="case-body">
+      <div class="case-grid">
+        <div class="cg-block"><label>Justice</label><p>Sandra Day O'Connor (majority)</p></div>
+        <div class="cg-block"><label>Decision</label><p>5–4</p></div>
+        <div class="cg-block"><label>Constitutional Basis</label><p>14th Amendment Equal Protection</p></div>
+      </div>
+      <div class="subhd">Background</div>
+      <p>After the 1990 census, North Carolina created a congressional district map that included one majority-Black district. The Justice Department, under the Voting Rights Act, required a second majority-Black district. North Carolina drew the 12th District — a narrow, winding, irregular shape stretching 160 miles along a highway to connect Black communities. Ruth Shaw and other white voters challenged it as unconstitutional racial gerrymandering.</p>
+      <div class="ruling">
+        <p><strong>Ruling:</strong> 5–4 for Shaw. When a legislative district's shape is so irregular that race appears to be the only explanation for its boundaries, it is subject to strict scrutiny under the Equal Protection Clause. Racial gerrymandering — even when intended to increase minority representation — can violate the Constitution if race is the predominant factor in drawing district lines.</p>
+      </div>
+      <div class="subhd">Why It Matters</div>
+      <p>Shaw created constitutional limits on majority-minority districts, introducing tension between the Voting Rights Act's goal of minority representation and the Equal Protection Clause's prohibition on racial classifications. It remains relevant every redistricting cycle and pairs naturally with Baker v. Carr on questions of fair political representation.</p>
+      <div class="subhd">Key Terms</div>
+      <div class="terms">
+        <div class="term"><dt>Racial Gerrymandering</dt><dd>Drawing district lines predominantly based on race. Shaw held this triggers strict scrutiny even if the intent is to help minority voters.</dd></div>
+        <div class="term"><dt>Majority-Minority District</dt><dd>A congressional district designed so a racial or ethnic minority group constitutes a majority of the voting population.</dd></div>
+        <div class="term"><dt>Voting Rights Act (1965)</dt><dd>Federal law prohibiting discriminatory voting practices. Section 5 required states with histories of discrimination to get preclearance from DOJ before changing voting laws.</dd></div>
+        <div class="term"><dt>Strict Scrutiny</dt><dd>Highest level of judicial review. Government must show a compelling interest and that the law is narrowly tailored. Applied to racial classifications.</dd></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ DUE PROCESS -->
+<div id="due" class="page">
+  <div class="sec-hd" style="margin-top:0">
+    <div class="lbl">Theme · Due Process &amp; Incorporation</div>
+    <h2>Rights of the Accused, Privacy &amp; the 2nd Amendment</h2>
+  </div>
+
+  <!-- GIDEON -->
+  <div class="case">
+    <div class="case-hd" style="background:#3d3020;color:white;">
+      <h3 style="color:white;">Gideon v. Wainwright</h3><div class="case-year" style="color:#e8b94a;">1963</div>
+    </div>
+    <div class="case-pills"><span class="pill navy">6th Amendment</span><span class="pill a14">14th — Incorporation</span><span class="pill sage">Right to Counsel</span></div>
+    <div class="case-body">
+      <div class="case-grid">
+        <div class="cg-block"><label>Justice</label><p>Hugo Black (unanimous)</p></div>
+        <div class="cg-block"><label>Decision</label><p>9–0 (Unanimous)</p></div>
+        <div class="cg-block"><label>Constitutional Basis</label><p>6th Amendment via 14th</p></div>
+      </div>
+      <div class="subhd">Background</div>
+      <p>Clarence Earl Gideon, a Florida drifter, was charged with breaking and entering a poolroom. Too poor to afford an attorney, he asked the trial court to appoint one. The court refused, citing Florida law that only provided counsel in capital cases. Gideon represented himself, was convicted, and sentenced to five years. From prison, he handwrote a petition to the Supreme Court arguing his 6th Amendment rights had been violated.</p>
+      <div class="ruling">
+        <p><strong>Ruling:</strong> Unanimous for Gideon. The 6th Amendment right to counsel is a fundamental right, essential to a fair trial, and must be applied to the states through the 14th Amendment's Due Process Clause. Any person charged with a serious criminal offense who cannot afford an attorney must be provided one by the state.</p>
+      </div>
+      <div class="subhd">Why It Matters</div>
+      <p>Gideon is the cornerstone of the right to a fair trial. It created the public defender system as we know it. The case is also important as an example of selective incorporation — the process of applying the Bill of Rights to states through the 14th Amendment, case by case.</p>
+      <div class="subhd">Key Terms</div>
+      <div class="terms">
+        <div class="term"><dt>Right to Counsel</dt><dd>6th Amendment guarantee of assistance of an attorney in criminal prosecutions. Gideon extended this to state courts for any serious offense.</dd></div>
+        <div class="term"><dt>Selective Incorporation</dt><dd>The gradual, case-by-case process by which the Supreme Court has applied Bill of Rights protections to state governments via the 14th Amendment.</dd></div>
+        <div class="term"><dt>Due Process Clause (14th)</dt><dd>Prohibits states from depriving persons of life, liberty, or property without due process. The vehicle for incorporation of the Bill of Rights against states.</dd></div>
+        <div class="term"><dt>Public Defender</dt><dd>A government-employed attorney who represents criminal defendants who cannot afford counsel — the system Gideon made constitutionally required.</dd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROE v WADE -->
+  <div class="case">
+    <div class="case-hd" style="background:#3d3020;color:white;">
+      <h3 style="color:white;">Roe v. Wade</h3><div class="case-year" style="color:#e8b94a;">1973</div>
+    </div>
+    <div class="case-pills"><span class="pill a14">14th Amendment</span><span class="pill navy">Substantive Due Process</span><span class="pill rust">Right to Privacy</span></div>
+    <div class="case-body">
+      <div class="case-grid">
+        <div class="cg-block"><label>Justice</label><p>Harry Blackmun (majority)</p></div>
+        <div class="cg-block"><label>Decision</label><p>7–2</p></div>
+        <div class="cg-block"><label>Overturned by</label><p>Dobbs v. Jackson (2022)</p></div>
+      </div>
+      <div class="subhd">Background</div>
+      <p>"Jane Roe" (Norma McCorvey) challenged a Texas law that criminalized abortion except to save the mother's life. The case reached the Supreme Court on the question of whether the Constitution protects a woman's right to obtain an abortion. The Court had previously recognized a constitutional right to privacy in <em>Griswold v. Connecticut</em> (1965), covering contraception in marriage.</p>
+      <div class="ruling">
+        <p><strong>Ruling:</strong> 7–2 for Roe. The Constitution's implied right to privacy, located in the 14th Amendment's Due Process Clause, encompasses a woman's decision to terminate a pregnancy. The Court created a trimester framework: in the first trimester, the decision is entirely the woman's; in the second, states may regulate to protect maternal health; in the third, states may prohibit abortion because the fetus is viable. <em>Roe was overturned by Dobbs v. Jackson Women's Health Organization (2022).</em></p>
+      </div>
+      <div class="subhd">Why It Matters for the AP Exam</div>
+      <p>Even though Roe was overturned by Dobbs in 2022, it remains a required case for AP Gov. It is the primary example of substantive due process — the idea that the 14th Amendment protects certain fundamental liberties not explicitly listed in the Constitution. Students are expected to know the reasoning and constitutional basis, and to understand the significance of its reversal.</p>
+      <div class="subhd">Key Terms</div>
+      <div class="terms">
+        <div class="term"><dt>Substantive Due Process</dt><dd>The doctrine that the Due Process Clause protects certain fundamental rights from government interference, even if those rights aren't explicitly listed in the Constitution.</dd></div>
+        <div class="term"><dt>Right to Privacy</dt><dd>An implied constitutional right found in the penumbras of the Bill of Rights. First articulated in Griswold v. Connecticut (1965); extended in Roe.</dd></div>
+        <div class="term"><dt>Viability</dt><dd>The point at which a fetus can survive outside the womb — approximately 24–28 weeks. Under Roe, states could restrict abortion after viability.</dd></div>
+        <div class="term"><dt>Dobbs v. Jackson (2022)</dt><dd>The 2022 Supreme Court decision overturning Roe, holding that the Constitution does not confer a right to abortion and returning the issue to the states.</dd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- McDONALD -->
+  <div class="case">
+    <div class="case-hd" style="background:#3d3020;color:white;">
+      <h3 style="color:white;">McDonald v. Chicago</h3><div class="case-year" style="color:#e8b94a;">2010</div>
+    </div>
+    <div class="case-pills"><span class="pill navy">2nd Amendment</span><span class="pill a14">14th — Incorporation</span><span class="pill gold">Right to Bear Arms</span></div>
+    <div class="case-body">
+      <div class="case-grid">
+        <div class="cg-block"><label>Justice</label><p>Samuel Alito (majority)</p></div>
+        <div class="cg-block"><label>Decision</label><p>5–4</p></div>
+        <div class="cg-block"><label>Followed from</label><p>District of Columbia v. Heller (2008)</p></div>
+      </div>
+      <div class="subhd">Background</div>
+      <p>Otis McDonald, a Chicago resident, wanted to keep a handgun at home for self-defense but was blocked by Chicago's strict handgun ban. In 2008, the Supreme Court had ruled in <em>District of Columbia v. Heller</em> that the 2nd Amendment protects an individual's right to possess a firearm for self-defense — but Heller applied only to federal enclaves like Washington D.C. McDonald's case tested whether that right applied to state and local governments.</p>
+      <div class="ruling">
+        <p><strong>Ruling:</strong> 5–4 for McDonald. The 2nd Amendment right to keep and bear arms for self-defense is a fundamental right incorporated against the states through the 14th Amendment's Due Process Clause. Chicago's handgun ban was unconstitutional.</p>
+      </div>
+      <div class="subhd">Why It Matters</div>
+      <p>McDonald completed the nationalization of the 2nd Amendment, requiring all state and local gun regulations to comply with it. It is also a key incorporation case — demonstrating that the selective incorporation process was still ongoing as recently as 2010. It pairs naturally with Gideon and Engel as examples of the 14th Amendment extending Bill of Rights protections to the states.</p>
+      <div class="subhd">Key Terms</div>
+      <div class="terms">
+        <div class="term"><dt>2nd Amendment</dt><dd>Protects "the right of the people to keep and bear arms." McDonald established this right applies to state and local governments, not just the federal government.</dd></div>
+        <div class="term"><dt>Heller (2008)</dt><dd>D.C. v. Heller held that the 2nd Amendment protects individual gun ownership for self-defense, not just militia service. McDonald applied Heller to the states.</dd></div>
+        <div class="term"><dt>Incorporation (via 14th)</dt><dd>McDonald is among the most recent examples of the Court incorporating a Bill of Rights provision against state governments through the 14th Amendment.</dd></div>
+        <div class="term"><dt>Fundamental Right</dt><dd>A right so deeply rooted in tradition and ordered liberty that it triggers heightened judicial scrutiny when the government restricts it.</dd></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ PAIRINGS -->
+<div id="pairings" class="page">
+  <div class="sec-hd" style="margin-top:0">
+    <div class="lbl">FRQ Prep · SCOTUS Comparison</div>
+    <h2>Case Pairing Tables</h2>
+  </div>
+  <p style="margin-bottom:28px;color:var(--muted);">The FRQ 3 SCOTUS Comparison will give you a <em>non-required</em> case and ask you to connect it to a <em>required</em> case. Use these tables to understand which cases share constitutional hooks, themes, or reasoning.</p>
+
+  <p class="subhd" style="margin-top:0;">By Constitutional Clause or Amendment</p>
+  <table>
+    <thead><tr><th>Clause / Amendment</th><th>Required Cases</th><th>Connection</th></tr></thead>
+    <tbody>
+      <tr><td>Necessary &amp; Proper (Art. I §8 Cl. 18)</td><td>McCulloch v. Maryland</td><td>Both federalism cases involving scope of congressional power</td></tr>
+      <tr><td>Commerce Clause (Art. I §8 Cl. 3)</td><td>United States v. Lopez</td><td>Limits of congressional reach over non-economic local activity</td></tr>
+      <tr><td>Article III / Judicial Power</td><td>Marbury v. Madison; Baker v. Carr</td><td>Both define what courts can and cannot do</td></tr>
+      <tr><td>1st Amend. — Free Speech</td><td>Schenck; Tinker; NYT v. US; Citizens United</td><td>Spectrum from no protection (Schenck) to strong protection (NYT)</td></tr>
+      <tr><td>1st Amend. — Establishment</td><td>Engel v. Vitale</td><td>Government neutrality toward religion in public schools</td></tr>
+      <tr><td>1st Amend. — Free Exercise</td><td>Wisconsin v. Yoder</td><td>Religious exemptions from neutral, generally applicable laws</td></tr>
+      <tr><td>2nd Amendment</td><td>McDonald v. Chicago</td><td>Right to bear arms; state-level gun regulations</td></tr>
+      <tr><td>6th Amendment (Right to Counsel)</td><td>Gideon v. Wainwright</td><td>Fair trial rights; public defender system</td></tr>
+      <tr><td>14th Amend. — Equal Protection</td><td>Brown; Baker; Shaw v. Reno</td><td>Race, representation, and fairness in democracy</td></tr>
+      <tr><td>14th Amend. — Due Process (Incorporation)</td><td>Gideon; McDonald; Roe</td><td>Applying Bill of Rights to states; fundamental rights</td></tr>
+    </tbody>
+  </table>
+
+  <p class="subhd">Cases That Directly Tension Each Other</p>
+  <table>
+    <thead><tr><th>Case A</th><th>Case B</th><th>The Tension</th></tr></thead>
+    <tbody>
+      <tr><td>McCulloch v. Maryland (1819)</td><td>United States v. Lopez (1995)</td><td>McCulloch expands federal power broadly; Lopez limits it under Commerce Clause</td></tr>
+      <tr><td>Schenck v. United States (1919)</td><td>Tinker v. Des Moines (1969)</td><td>Schenck limits speech in danger; Tinker protects symbolic speech without disruption</td></tr>
+      <tr><td>Engel v. Vitale (1962)</td><td>Wisconsin v. Yoder (1972)</td><td>Establishment Clause limits government promotion of religion vs. Free Exercise protects religious practice</td></tr>
+      <tr><td>Baker v. Carr (1962)</td><td>Shaw v. Reno (1993)</td><td>Baker enables court oversight of districts; Shaw limits race-based drawing of those districts</td></tr>
+      <tr><td>Roe v. Wade (1973)</td><td>McDonald v. Chicago (2010)</td><td>Both expand individual rights via 14th Amendment substantive due process and incorporation</td></tr>
+    </tbody>
+  </table>
+
+  <p class="subhd">By Theme — For Essay &amp; FRQ Use</p>
+  <table>
+    <thead><tr><th>Theme</th><th>Cases to Group</th><th>Thesis Direction</th></tr></thead>
+    <tbody>
+      <tr><td>Expansion of Federal Power</td><td>Marbury; McCulloch; Gideon; McDonald</td><td>Courts have consistently expanded federal authority and incorporated rights against states</td></tr>
+      <tr><td>Limits on Federal Power</td><td>Lopez; Yoder</td><td>Courts retain power to check congressional overreach and protect state/individual autonomy</td></tr>
+      <tr><td>Civil Rights &amp; Equal Protection</td><td>Brown; Baker; Shaw</td><td>14th Amendment has been a vehicle for expanding democratic equality and ending racial hierarchy</td></tr>
+      <tr><td>Free Speech — Spectrum</td><td>Schenck → Tinker → NYT v. US → Citizens United</td><td>Speech protections have generally expanded over time, with context still mattering (Schenck)</td></tr>
+      <tr><td>Religion in Public Life</td><td>Engel v. Vitale; Wisconsin v. Yoder</td><td>First Amendment requires both government neutrality toward religion AND protection of religious exercise</td></tr>
+      <tr><td>Individual Rights vs. Government Interest</td><td>Schenck; Yoder; Roe; Gideon</td><td>Courts balance individual rights against government claims of compelling interest</td></tr>
+      <tr><td>Incorporation of the Bill of Rights</td><td>Gideon; Engel; McDonald; Tinker</td><td>14th Amendment has progressively nationalized the Bill of Rights against state governments</td></tr>
+    </tbody>
+  </table>
+
+  <p class="subhd">Quick Comparison: Speech Cases</p>
+  <table>
+    <thead><tr><th>Case</th><th>Speaker</th><th>Type of Speech</th><th>Outcome</th><th>Standard</th></tr></thead>
+    <tbody>
+      <tr><td>Schenck (1919)</td><td>Socialist Party official</td><td>Anti-draft leaflets</td><td>NOT protected</td><td>Clear &amp; Present Danger</td></tr>
+      <tr><td>Tinker (1969)</td><td>Public school students</td><td>Armbands (symbolic)</td><td>PROTECTED</td><td>Substantial Disruption Test</td></tr>
+      <tr><td>NYT v. US (1971)</td><td>Newspapers</td><td>Leaked government documents</td><td>PROTECTED</td><td>Heavy burden for prior restraint</td></tr>
+      <tr><td>Citizens United (2010)</td><td>Nonprofit corporation</td><td>Political ad / documentary</td><td>PROTECTED</td><td>Political speech = core 1st Amend.</td></tr>
+    </tbody>
+  </table>
+
+  <p class="subhd">Quick Comparison: Incorporation Cases</p>
+  <table>
+    <thead><tr><th>Case</th><th>Right Incorporated</th><th>Amendment</th><th>Against Whom</th></tr></thead>
+    <tbody>
+      <tr><td>Engel v. Vitale (1962)</td><td>No state-sponsored prayer</td><td>1st (Establishment)</td><td>State school boards</td></tr>
+      <tr><td>Gideon v. Wainwright (1963)</td><td>Right to appointed counsel</td><td>6th via 14th</td><td>State courts</td></tr>
+      <tr><td>Tinker v. Des Moines (1969)</td><td>Student free speech</td><td>1st via 14th</td><td>Public school districts</td></tr>
+      <tr><td>McDonald v. Chicago (2010)</td><td>Right to keep/bear arms</td><td>2nd via 14th</td><td>City/local governments</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const tabs = { home: 0, federalism: 1, speech: 2, religion: 3, equal: 4, due: 5, pairings: 6 };
+  document.querySelectorAll('.tab-btn')[tabs[id]].classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
